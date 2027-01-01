@@ -1,0 +1,25 @@
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Baileys / WhatsApp auth & session folders
+auth_info_baileys/
+baileys_auth/
+sessions/
+data/wa-sessions/
+data/
+
+# Logs & temporary debug files
+*.log
+*.tmp
+npm-debug.log*
+debug-*.txt
+
+# Backups
+../backend_backup/
+backend_backup/

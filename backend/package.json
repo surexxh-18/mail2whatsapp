@@ -1,0 +1,29 @@
+{
+  "name": "mail2whatsapp-backend",
+  "version": "1.0.0",
+  "description": "Mail2WhatsApp Backend API and Email Processing Service (Member 3)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test --test-concurrency=1 tests/*.test.js"
+  },
+  "keywords": [
+    "mail2whatsapp",
+    "express",
+    "backend",
+    "api"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@whiskeysockets/baileys": "^7.3.1",
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^5.3.0",
+    "googleapis": "^191.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "mysql2": "^3.27.0",
+    "qrcode": "^1.5.4"
+  }
+}

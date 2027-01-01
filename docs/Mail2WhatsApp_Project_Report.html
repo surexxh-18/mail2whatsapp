@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mail2WhatsApp: Automated Priority Email to WhatsApp Alert System — Internship Project Report</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 16mm 15mm 17mm 15mm;
+      background: #0B0F17;
+      @top-left {
+        content: "Mail2WhatsApp — Internship Project Report";
+        font-family: "Times New Roman", Times, Georgia, serif;
+        font-size: 8.5pt;
+        color: #94A3B8;
+      }
+      @top-right {
+        content: "Kathir College of Engineering";
+        font-family: "Times New Roman", Times, Georgia, serif;
+        font-size: 8.5pt;
+        color: #94A3B8;
+      }
+      @bottom-left {
+        content: "Suresh Manikandan S (711624AD154)";
+        font-family: "Times New Roman", Times, Georgia, serif;
+        font-size: 8.5pt;
+        color: #94A3B8;
+      }
+      @bottom-right {
+        content: "Page " counter(page) " of " counter(pages);
+        font-family: "Times New Roman", Times, Georgia, serif;
+        font-size: 8.5pt;
+        color: #FFFFFF;
+      }
+    }
+
+    @page :first {
+      margin: 22mm 18mm;
+      background: #0B0F17;
+      @top-left { content: none; }
+      @top-right { content: none; }
+      @bottom-left { content: none; }
+      @bottom-right { content: none; }
+    }
+
+    * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 11pt;
+      line-height: 1.42;
+      color: #F1F5F9;
+      background: #0B0F17;
+    }
+
+    /* Title Page */
+    .title-page {
+      height: 250mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      border: 1.5pt solid #60A5FA;
+      padding: 20mm 16mm;
+      page-break-after: always;
+      background: #0B0F17;
+    }
+    .title-badge {
+      display: inline-block;
+      border: 1pt solid #60A5FA;
+      color: #60A5FA;
+      font-size: 10pt;
+      font-weight: bold;
+      letter-spacing: 1.5pt;
+      text-transform: uppercase;
+      padding: 4pt 14pt;
+      margin-bottom: 12pt;
+    }
+    .main-title {
+      font-size: 20pt;
+      font-weight: bold;
+      color: #FFFFFF;
+      line-height: 1.3;
+      margin: 10pt 0 8pt 0;
+    }
+    .title-rule {
+      width: 65%;
+      height: 2pt;
+      background: #60A5FA;
+      margin: 14pt auto;
+      border: none;
+    }
+    .title-subtitle {
+      font-size: 12.5pt;
+      color: #CBD5E1;
+      margin: 6pt 0 0 0;
+    }
+    .author-box {
+      border: 1pt solid #334155;
+      background: #111827;
+      padding: 14pt 18pt;
+      text-align: left;
+      max-width: 140mm;
+      margin: 0 auto;
+    }
+    .author-box table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0;
+    }
+    .author-box td {
+      border: none;
+      padding: 4pt 6pt;
+      font-size: 11.5pt;
+      vertical-align: top;
+      color: #F1F5F9;
+    }
+    .author-box td.lbl {
+      width: 38%;
+      font-weight: bold;
+      color: #FFFFFF;
+    }
+    .inst-block {
+      font-size: 12pt;
+      color: #CBD5E1;
+      line-height: 1.55;
+    }
+    .inst-block strong {
+      font-size: 13.5pt;
+      color: #60A5FA;
+    }
+
+    /* Headings */
+    h1.chapter {
+      font-size: 16pt;
+      font-weight: bold;
+      color: #FFFFFF;
+      border-bottom: 1.5pt solid #60A5FA;
+      padding-bottom: 3pt;
+      margin: 14pt 0 8pt 0;
+      page-break-after: avoid;
+    }
+    h2.sub {
+      font-size: 12pt;
+      font-weight: bold;
+      color: #60A5FA;
+      margin: 10pt 0 4pt 0;
+      page-break-after: avoid;
+    }
+    p {
+      margin: 0 0 6.5pt 0;
+      text-align: justify;
+      color: #F1F5F9;
+    }
+    ul, ol {
+      margin: 3pt 0 7pt 18pt;
+      padding: 0;
+    }
+    li {
+      margin-bottom: 2.5pt;
+      text-align: justify;
+      color: #F1F5F9;
+    }
+    code {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 9.5pt;
+      background: #1E293B;
+      padding: 1pt 3pt;
+      border-radius: 2pt;
+      color: #E2E8F0;
+    }
+
+    /* TOC */
+    .toc-page {
+      page-break-after: always;
+    }
+    .toc-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8pt;
+    }
+    .toc-table td {
+      border: none;
+      border-bottom: 0.6pt dotted #334155;
+      padding: 5.5pt 4pt;
+      font-size: 11.5pt;
+      color: #FFFFFF;
+    }
+    .toc-table td.num {
+      width: 10%;
+      font-weight: bold;
+      color: #60A5FA;
+    }
+    .toc-table td.desc {
+      width: 30%;
+      text-align: right;
+      font-size: 10pt;
+      color: #94A3B8;
+    }
+
+    /* Tables */
+    table.data {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6pt 0 10pt 0;
+      font-size: 9.5pt;
+      break-inside: avoid;
+    }
+    table.data th {
+      background: #2563EB;
+      color: #FFFFFF;
+      font-weight: bold;
+      text-align: left;
+      padding: 4.5pt 6pt;
+      border: 0.7pt solid #1D4ED8;
+    }
+    table.data td {
+      padding: 4pt 6pt;
+      border: 0.6pt solid #334155;
+      vertical-align: top;
+      text-align: left;
+      background: #111827;
+      color: #F1F5F9;
+    }
+    table.data tr:nth-child(even) td {
+      background: #1E293B;
+    }
+
+    /* Callouts */
+    .callout {
+      border-left: 3pt solid #60A5FA;
+      background: #111827;
+      padding: 8pt 12pt;
+      margin: 9pt 0 12pt 0;
+      font-size: 10.5pt;
+      color: #CBD5E1;
+      border-top: 0.6pt solid #334155;
+      border-right: 0.6pt solid #334155;
+      border-bottom: 0.6pt solid #334155;
+      break-inside: avoid;
+    }
+    .callout strong {
+      color: #FFFFFF;
+    }
+
+    /* Figures */
+    .figure {
+      border: 0.8pt solid #334155;
+      padding: 8pt;
+      margin: 10pt 0 12pt 0;
+      text-align: center;
+      background: #111827;
+      break-inside: avoid;
+    }
+    .figure img {
+      max-width: 100%;
+      max-height: 75mm;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border: 0.5pt solid #334155;
+    }
+    .figure-grid {
+      display: flex;
+      gap: 8pt;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .figure-grid img {
+      width: 48.5%;
+      max-height: 82mm;
+      object-fit: contain;
+    }
+    .figcaption {
+      font-size: 9.8pt;
+      color: #CBD5E1;
+      margin-top: 6pt;
+      text-align: center;
+      font-style: italic;
+    }
+    .figcaption strong {
+      font-style: normal;
+      color: #60A5FA;
+    }
+    .placeholder {
+      border: 1.2pt dashed #475569;
+      background: #0F172A;
+      padding: 18pt 14pt;
+      color: #CBD5E1;
+      font-size: 10.5pt;
+      text-align: center;
+      margin-bottom: 4pt;
+    }
+    .placeholder strong {
+      color: #FFFFFF;
+      display: block;
+      margin-bottom: 4pt;
+    }
+
+    /* KPI Strip */
+    .kpi-row {
+      display: flex;
+      gap: 8pt;
+      margin: 8pt 0 12pt 0;
+      break-inside: avoid;
+    }
+    .kpi-card {
+      flex: 1;
+      border: 0.8pt solid #334155;
+      border-top: 2.5pt solid #60A5FA;
+      padding: 7pt 8pt;
+      text-align: center;
+      background: #111827;
+    }
+    .kpi-card .val {
+      font-size: 15pt;
+      font-weight: bold;
+      color: #FFFFFF;
+    }
+    .kpi-card .lbl {
+      font-size: 9pt;
+      color: #CBD5E1;
+      margin-top: 2pt;
+    }
+
+    .page-break {
+      page-break-before: always;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. TITLE PAGE -->
+  <section class="title-page">
+    <div>
+      <span class="title-badge">Internship Project Report</span>
+      <h1 class="main-title">Mail2WhatsApp:<br/>Automated Priority Email to WhatsApp Alert System</h1>
+      <hr class="title-rule" />
+      <p class="title-subtitle">
+        Secure Gmail OAuth 2.0 Monitoring, Spam &amp; AI Urgency Filtering, Role-Based Routing,<br/>
+        and Dual-Channel WhatsApp Alert Delivery
+      </p>
+    </div>
+
+    <div class="author-box">
+      <table>
+        <tr><td class="lbl">Author</td><td>Suresh Manikandan S</td></tr>
+        <tr><td class="lbl">Register Number</td><td>711624AD154</td></tr>
+        <tr><td class="lbl">Degree &amp; Branch</td><td>B.Tech Artificial Intelligence &amp; Data Science</td></tr>
+        <tr><td class="lbl">Institution</td><td>Kathir College of Engineering, Coimbatore</td></tr>
+        <tr><td class="lbl">Role</td><td>Backend &amp; Full-Stack Intern</td></tr>
+        <tr><td class="lbl">Report Date</td><td>December 2026</td></tr>
+      </table>
+    </div>
+
+    <div class="inst-block">
+      <strong>Kathir College of Engineering</strong><br/>
+      Department of Artificial Intelligence &amp; Data Science<br/>
+      Coimbatore, Tamil Nadu, India
+    </div>
+  </section>
+
+  <!-- TABLE OF CONTENTS -->
+  <section class="toc-page">
+    <h1 class="chapter" style="margin-top: 0;">Table of Contents</h1>
+    <table class="toc-table">
+      <tr><td class="num">1</td><td>Title Page</td><td class="desc">Project Metadata</td></tr>
+      <tr><td class="num">2</td><td>Abstract</td><td class="desc">Executive Summary</td></tr>
+      <tr><td class="num">3</td><td>Problem Statement</td><td class="desc">Motivation &amp; Core Gaps</td></tr>
+      <tr><td class="num">4</td><td>Objectives</td><td class="desc">Deliverable Goals</td></tr>
+      <tr><td class="num">5</td><td>Literature Review</td><td class="desc">Existing Approach Comparison</td></tr>
+      <tr><td class="num">6</td><td>Methodology</td><td class="desc">Workflow &amp; Mock Testing</td></tr>
+      <tr><td class="num">7</td><td>System Design</td><td class="desc">Architecture, DB &amp; Security</td></tr>
+      <tr><td class="num">8</td><td>Implementation</td><td class="desc">Backend, Frontend &amp; Auto-Alert Fix</td></tr>
+      <tr><td class="num">9</td><td>UI/UX Screenshots &amp; Visuals</td><td class="desc">Figures 1–5</td></tr>
+      <tr><td class="num">10</td><td>Results &amp; Testing</td><td class="desc">Test Suites &amp; Before/After</td></tr>
+      <tr><td class="num">11</td><td>Conclusion</td><td class="desc">Project Outcome</td></tr>
+      <tr><td class="num">12</td><td>Future Scope</td><td class="desc">Rocket.Chat, Digest &amp; Cloud</td></tr>
+    </table>
+
+    <div class="callout" style="margin-top: 18pt;">
+      <strong>Technical Snapshot (Grounded in Repository):</strong>
+      Backend built with <code>Node.js</code>, <code>Express 5.3</code>, <code>MySQL 8</code> (<code>mysql2 3.27</code>),
+      <code>googleapis 191</code>, <code>@whiskeysockets/baileys 7.3</code>, <code>qrcode 1.5</code>, <code>bcrypt 6</code>, and <code>jsonwebtoken 9</code>.
+      Frontend built with <code>React 19</code>, <code>TypeScript 5.7</code>, <code>Vite 6.2</code>, <code>Tailwind CSS 4.1</code>,
+      <code>Recharts 3.11</code>, and <code>lucide-react</code>.
+    </div>
+  </section>
+
+  <!-- 2. ABSTRACT -->
+  <h1 class="chapter" style="margin-top: 0;">2. Abstract</h1>
+  <p>
+    Students, developers, and office teams receive dozens of promotional emails, newsletters, and automated notices every day, which easily hide urgent messages such as interview invites, project deadlines, and personal notes. <strong>Mail2WhatsApp</strong> is a full-stack web application designed to monitor a user's Gmail inbox securely and forward only important, non-spam alerts straight to WhatsApp. The backend integrates Google OAuth 2.0 using the least-privilege <code>gmail.readonly</code> scope and encrypts stored refresh tokens in MySQL using <code>AES-256-GCM</code>. Incoming messages pass through a rule-based spam filter, custom whitelist, priority tagger, optional Google Gemini AI summary and urgency classifier, and a role-based routing engine. For alert delivery, the system combines personal WhatsApp Web linking via <code>@whiskeysockets/baileys</code> (QR code or 8-digit pairing code) as the primary channel with Twilio WhatsApp Sandbox as a fallback, plus optional Telegram fallback and quiet-hours digest queuing. A React 19 and TypeScript dashboard provides KPI cards, 60-second auto-check polling, classification and trend charts, delivery logs, and a message preview drawer. The backend test suite passed <strong>104 / 104 tests (44 suites)</strong> after the personal email auto-alert upgrade, and <strong>105 / 105 tests (45 suites, 0 failed)</strong> in the latest repository run after adding the <code>GET /api/status</code> endpoint, alongside a clean TypeScript check and Vite production build.
+  </p>
+
+  <!-- 3. PROBLEM STATEMENT -->
+  <h1 class="chapter">3. Problem Statement</h1>
+  <p>
+    Email remains the primary medium for university notices, placement interviews, client approvals, and official reminders. However, most users do not keep their inbox open all day, and standard email notifications fire indiscriminately for newsletters, bulk promotions, automated notices, and spam. As a result, users frequently mute inbox notifications—which causes genuinely urgent, time-sensitive emails to be missed or seen too late.
+  </p>
+  <p>
+    By contrast, WhatsApp messages are noticed almost immediately. Bridging Gmail to WhatsApp reliably requires addressing four practical challenges:
+  </p>
+  <ul>
+    <li>Accessing Gmail safely through delegated authorization rather than asking users for raw Google passwords.</li>
+    <li>Filtering spam, promotional mail, and automated digests aggressively without accidentally discarding genuine personal or high-urgency messages.</li>
+    <li>Avoiding a single point of failure in WhatsApp delivery by supporting both personal device linking and a sandbox fallback.</li>
+    <li>Providing clear observability into every skipped, held, sent, or failed email, along with multi-recipient routing for small teams.</li>
+  </ul>
+
+  <!-- 4. OBJECTIVES -->
+  <h1 class="chapter">4. Objectives</h1>
+  <ol>
+    <li><strong>Secure Read-Only Gmail Ingestion:</strong> Authenticate via Google OAuth 2.0 using only <code>gmail.readonly</code>, signed expiring <code>state</code> parameters, and <code>AES-256-GCM</code> encrypted refresh tokens in MySQL.</li>
+    <li><strong>Layered Spam &amp; Newsletter Filtering:</strong> Block spam keywords, excessive ALL-CAPS subjects, suspicious shortener/IP links, and automated bulk senders (<code>noreply</code>, newsletters, digests) while letting custom whitelist rules bypass filtering.</li>
+    <li><strong>Personal &amp; High-Urgency Auto-Alerts:</strong> Prevent genuine personal or <code>HIGH</code>-urgency non-spam emails from being silently dropped when no explicit keyword preference matches.</li>
+    <li><strong>Dual WhatsApp Delivery with Fallback:</strong> Deliver alerts primarily through personal WhatsApp Web (<code>@whiskeysockets/baileys</code> QR or 8-digit pairing code), falling back automatically to Twilio WhatsApp Sandbox and optionally Telegram.</li>
+    <li><strong>Role-Based Routing &amp; Quiet Hours:</strong> Route matched messages to configured roles (e.g., HR, Manager, Developer, Finance) without duplicate sends, and hold <code>MEDIUM</code>/<code>LOW</code> alerts during quiet hours for a morning digest.</li>
+    <li><strong>Real-Time Analytics &amp; Audit Dashboard:</strong> Provide KPI metrics, classification and 7-day trend charts, filterable logs with CSV export and Print/PDF output, inline retry actions, smart reply copy chips, and light/dark themes.</li>
+  </ol>
+
+  <!-- 5. LITERATURE REVIEW -->
+  <h1 class="chapter">5. Literature Review</h1>
+  <p>
+    Several existing tools attempt to bring important emails to a user's attention faster. Each approach involves clear trade-offs across security, filtering accuracy, delivery reliability, and operating cost. Table 1 compares common existing approaches against Mail2WhatsApp.
+  </p>
+
+  <table class="data">
+    <thead>
+      <tr>
+        <th style="width:20%;">Approach</th>
+        <th style="width:19%;">Gmail Access</th>
+        <th style="width:20%;">Filtering &amp; AI</th>
+        <th style="width:20%;">Alert Channel</th>
+        <th style="width:21%;">Key Limitation</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Email Clients &amp; Push</strong></td>
+        <td>Native OAuth</td>
+        <td>Basic inbox tabs</td>
+        <td>Email app push only</td>
+        <td>Still mixed with promo noise; often muted by users</td>
+      </tr>
+      <tr>
+        <td><strong>IMAP Password Polling</strong></td>
+        <td>Email + App Password</td>
+        <td>Manual script rules</td>
+        <td>Custom DIY scripts</td>
+        <td>Higher credential risk; fragile sync maintenance</td>
+      </tr>
+      <tr>
+        <td><strong>Zapier / Make Webhooks</strong></td>
+        <td>Third-party cloud OAuth</td>
+        <td>Basic trigger blocks</td>
+        <td>Paid webhook / add-on</td>
+        <td>Subscription cost; email content leaves user infra</td>
+      </tr>
+      <tr>
+        <td><strong>Twilio-Only API</strong></td>
+        <td>Custom backend needed</td>
+        <td>Not built in</td>
+        <td>Business templates (<code>ContentSid</code>)</td>
+        <td>Sandbox join codes &amp; 24-hour session restriction</td>
+      </tr>
+      <tr>
+        <td><strong>Mail2WhatsApp (Ours)</strong></td>
+        <td>OAuth 2.0 (<code>gmail.readonly</code>) + <code>AES-256-GCM</code></td>
+        <td>Rule filter + whitelist + Gemini AI + auto-alert</td>
+        <td>Baileys QR/Pairing + Twilio + Telegram fallback</td>
+        <td>QR sessions can expire; Meta Cloud API / Rocket.Chat planned</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>
+    By combining read-only OAuth, local encrypted storage, selective AI summarization (sending only sender, subject, and the first 2,000 characters when enabled), and layered delivery fallback, Mail2WhatsApp minimizes security exposure while staying practical for student and small-team use.
+  </p>
+
+  <!-- 6. METHODOLOGY -->
+  <h1 class="chapter page-break" style="margin-top: 0;">6. Methodology</h1>
+  <p>
+    The system was built using an <strong>iterative development approach</strong>, delivering working vertical slices from authentication and database schema up to WhatsApp delivery, AI classification, and dashboard analytics.
+  </p>
+  <ul>
+    <li><strong>Git Feature-Branch Workflow:</strong> Each capability (OAuth integration, spam filter, Twilio fallback, quiet hours, Baileys linking, role routing, and UI updates) was structured as a clean, self-contained module before integration.</li>
+    <li><strong>Mock-Driven Automated Testing:</strong> The backend test suite uses Node.js's built-in test runner (<code>node --test --test-concurrency=1 tests/*.test.js</code>) driven by explicit mock flags: <code>MOCK_GMAIL=true</code>, <code>MOCK_AI=true</code>, <code>MOCK_MODE=true</code>, and <code>MOCK_TELEGRAM=true</code>. This enables deterministic, zero-cost verification of OAuth callbacks, deduplication, spam blocking, auto-alerts, quiet hours, and retry fallback paths without sending real WhatsApp messages.</li>
+    <li><strong>Modular Architecture:</strong>
+      <ul>
+        <li><code>backend/</code> — Express 5 REST API organized into <code>routes/</code>, <code>controllers/</code>, <code>services/</code>, <code>repositories/</code>, and <code>middleware/</code>.</li>
+        <li><code>frontend/</code> — React 19 + TypeScript components backed by a typed <code>src/lib/apiClient.ts</code> and shared interfaces in <code>src/types/app.ts</code>.</li>
+        <li><code>database/</code> — Incremental SQL migrations (<code>001</code>–<code>005</code>) plus a consolidated <code>schema.sql</code> for fresh installations.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <!-- 7. SYSTEM DESIGN -->
+  <h1 class="chapter">7. System Design</h1>
+
+  <h2 class="sub">7.1 End-to-End Architecture Diagram</h2>
+  <div class="figure">
+    <img src="architecture_diagram_dark.png" alt="Mail2WhatsApp Architecture Diagram" style="max-height:70mm; border:none;" />
+    <div class="figcaption"><strong>Figure A:</strong> End-to-end Mail2WhatsApp architecture pipeline.</div>
+  </div>
+
+  <h2 class="sub">7.2 Database Schema Summary (MySQL 8)</h2>
+  <p>
+    The schema in <code>database/schema.sql</code> defines seven InnoDB tables with <code>ON DELETE CASCADE</code> foreign keys, ensuring account deletion removes all related tokens, rules, and logs. Migrations <code>001</code>–<code>005</code> are all applied on the live <code>mail2whatsapp</code> database.
+  </p>
+
+  <table class="data">
+    <thead>
+      <tr>
+        <th style="width:21%;">Table</th>
+        <th style="width:29%;">Role</th>
+        <th style="width:50%;">Key Columns</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>users</code></td>
+        <td>Account records &amp; auth</td>
+        <td><code>id</code>, <code>name</code>, <code>email</code> (unique), <code>password_hash</code>, <code>whatsapp_number</code></td>
+      </tr>
+      <tr>
+        <td><code>preferences</code></td>
+        <td>Filter preferences</td>
+        <td><code>user_id</code> (unique FK), <code>preferred_senders</code>, <code>priority_keywords</code>, <code>spam_keywords</code> (JSON)</td>
+      </tr>
+      <tr>
+        <td><code>gmail_tokens</code></td>
+        <td>Encrypted OAuth tokens</td>
+        <td><code>user_id</code> (PK/FK), <code>refresh_token</code> (<code>AES-256-GCM</code>), <code>updated_at</code></td>
+      </tr>
+      <tr>
+        <td><code>notifications</code></td>
+        <td>Processed email &amp; alert log</td>
+        <td><code>user_id</code> + <code>email_id</code> (unique), <code>summary</code>, <code>urgency</code>, <code>match_reason</code>, <code>status</code> (incl. <code>held</code>), <code>delivery_channel</code>, <code>matched_role</code>, <code>wa_message_id</code>, <code>digest_sent_at</code></td>
+      </tr>
+      <tr>
+        <td><code>user_settings</code></td>
+        <td>Automation &amp; quiet hours</td>
+        <td><code>auto_poll_enabled</code>, <code>ai_summary_enabled</code>, <code>quiet_enabled</code>, <code>quiet_start</code>, <code>quiet_end</code>, <code>timezone</code>, <code>fallback_enabled</code>, <code>telegram_chat_id</code>, <code>last_checked_at</code></td>
+      </tr>
+      <tr>
+        <td><code>routing_roles</code></td>
+        <td>Team WhatsApp destinations</td>
+        <td><code>user_id</code>, <code>role_name</code>, <code>whatsapp_number</code>, <code>is_default</code>, <code>enabled</code></td>
+      </tr>
+      <tr>
+        <td><code>routing_rules</code></td>
+        <td>Dynamic routing rules</td>
+        <td><code>role_id</code> (FK), <code>match_type</code> (<code>keyword</code>/<code>sender</code>/<code>domain</code>/<code>priority</code>), <code>match_value</code>, <code>priority_order</code>, <code>enabled</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="sub">7.3 Security Design</h2>
+  <ul>
+    <li><strong>Read-Only OAuth Scope:</strong> Requests strictly <code>https://www.googleapis.com/auth/gmail.readonly</code> with a signed, expiring <code>state</code> parameter verified on callback to prevent CSRF attacks.</li>
+    <li><strong>AES-256-GCM Encryption at Rest:</strong> <code>gmailTokenRepository.js</code> encrypts refresh tokens as <code>iv:authTag:ciphertext</code> using <code>TOKEN_ENCRYPTION_KEY</code> before storing them in MySQL.</li>
+    <li><strong>JWT + bcrypt Authentication:</strong> Passwords are hashed with <code>bcrypt</code>, protected endpoints validate JWTs against active MySQL user records, and auth routes (<code>login</code>/<code>register</code>) enforce rate limiting.</li>
+    <li><strong>Safe Logging:</strong> OAuth step logs and uncaught server error handlers print only status/error codes and never expose secrets, refresh tokens, or raw email bodies.</li>
+  </ul>
+
+  <!-- 8. IMPLEMENTATION -->
+  <h1 class="chapter page-break" style="margin-top: 0;">8. Implementation</h1>
+
+  <h2 class="sub">8.1 Key Backend Modules (<code>backend/</code>)</h2>
+  <ul>
+    <li><strong>API Routing &amp; Server (<code>app.js</code>, <code>server.js</code>):</strong> Mounts <code>/api/health</code>, <code>/api/status</code>, <code>/api/auth</code>, <code>/api/preferences</code>, <code>/api/gmail</code>, <code>/api/emails</code>, <code>/api/notifications</code>, <code>/api/dashboard</code>, <code>/api/webhooks</code>, <code>/api/automation</code>, <code>/api/whatsapp</code>, <code>/api/whitelist</code>, <code>/api/analytics</code>, and <code>/api/routing</code>. Includes safe handlers for <code>EADDRINUSE</code>, <code>unhandledRejection</code>, and <code>uncaughtException</code>.</li>
+    <li><strong>Orchestrator (<code>services/emailProcessor.js</code>):</strong> Deduplicates incoming emails via <code>processedEmailStore.js</code> and a unique <code>(user_id, email_id)</code> pending row, runs spam filtering, tags priority, invokes Gemini AI summary when enabled, evaluates quiet hours, resolves target role phone numbers, spaces sends by 1.5 seconds to respect Twilio limits, and writes delivery attempts to <code>deliveryLogStore.js</code>.</li>
+    <li><strong>Spam Filter &amp; Whitelist (<code>services/spamFilter.js</code>, <code>services/whitelistStore.js</code>):</strong> Checks whitelist overrides first, followed by built-in and user spam keywords, ALL-CAPS subjects, raw IP links, and suspicious shortener domains, before checking preferred senders and priority keywords.</li>
+    <li><strong>Priority Tagger &amp; Smart Replies (<code>services/priorityTagger.js</code>, <code>services/replySuggester.js</code>):</strong> Assigns <code>HIGH</code>, <code>MEDIUM</code>, or <code>LOW</code>, extracts <code>actionNeeded</code> (e.g., <em>Verify Now</em>, <em>Join Meeting</em>, <em>Reply Required</em>), and returns 2–3 contextual reply chips.</li>
+    <li><strong>Role-Based Routing (<code>services/routingService.js</code>):</strong> Matches enabled <code>keyword</code>, <code>sender</code>, <code>domain</code>, or <code>priority</code> rules in priority order, deduplicates target phone numbers, falls back to the default role or user's own number, and saves <code>matched_role</code> into <code>notifications</code>.</li>
+    <li><strong>Dual WhatsApp Delivery (<code>whatsappWebService.js</code>, <code>whatsappService.js</code>):</strong> Links personal WhatsApp via <code>@whiskeysockets/baileys</code> (QR code or 8-digit pairing code) stored per user under <code>backend/data/wa-sessions/&lt;userId&gt;/</code>. Sends alerts directly to the user's own <em>Message Yourself</em> JID and automatically reconnects on transient stream restarts (such as Baileys status <code>515 restartRequired</code>) without wiping credentials unless logged out or manually disconnected. When disconnected or unavailable, delivery falls back to Twilio WhatsApp Sandbox (supporting both <code>ContentSid</code> templates and plain-text <code>Body</code> mode) and optionally Telegram (<code>telegramService.js</code>).</li>
+  </ul>
+
+  <h2 class="sub">8.2 Key Frontend Views (<code>frontend/src/</code>)</h2>
+  <p>
+    Built with React 19, TypeScript, Vite 6, Tailwind CSS v4, and Recharts 3.11 inside a fixed <code>100dvh</code> desktop sidebar layout with independent content scrolling, smooth page transitions, scroll-to-top navigation, mobile drawer support, Print/PDF overrides, and independent Light/Dark themes:
+  </p>
+  <ul>
+    <li><strong>Login &amp; Animated Banner (<code>SignedOutView.tsx</code>, <code>MailFlowAnimation.tsx</code>):</strong> Email/password auth, Google Sign-In (<code>POST /api/auth/google</code>), and an animated mail-filtering flow banner.</li>
+    <li><strong>Dashboard (<code>DashboardView.tsx</code>):</strong> Status pills (Backend, Personal WhatsApp, Twilio mode, Gmail, 60s Auto-check toggle saved in <code>localStorage</code>), KPI strip, Message Breakdown donut chart, 7-day trend chart, and Recent Alerts.</li>
+    <li><strong>Emails (<code>EmailsView.tsx</code>):</strong> Tabbed Inbox / Important / Spam view with search, pagination, priority tags, and overflow-safe tables.</li>
+    <li><strong>Notifications (<code>NotificationsView.tsx</code>, <code>WhatsAppPreviewDrawer.tsx</code>):</strong> Filterable audit log, CSV export, Print/PDF report, Twilio Delivery History, inline Retry buttons, role badges, and slide-over Alert Preview Drawer with smart reply copy chips.</li>
+    <li><strong>Analytics (<code>AnalyticsView.tsx</code>):</strong> Delivery Rate, Alert Share, Skipped Share, and Spam Blocked KPIs aligned 1:1 with the Email Classification Breakdown donut chart (<code>Preferred</code>, <code>Pending</code>, <code>Held</code>, <code>Spam</code>, <code>Skipped</code>, <code>Failed</code>) and 7-day bar chart.</li>
+    <li><strong>Settings (<code>SettingsView.tsx</code>):</strong> Personal WhatsApp QR/Pairing linking, Gmail OAuth status, Profile &amp; WhatsApp number, Smart Filter chips, Auto-Poll / AI Summary / Telegram / Quiet Hours toggles, Whitelist Manager, Roles &amp; Routing CRUD, and bottom-anchored Danger Zone.</li>
+  </ul>
+
+  <h2 class="sub">8.3 Personal Email Auto-Alert Bug Fix (<code>emailProcessor.js</code>)</h2>
+  <div class="callout">
+    <strong>Root Cause:</strong> Previously, any non-spam email that did not match an explicit <code>preferredSenders</code>, <code>priorityKeywords</code>, or whitelist rule was skipped immediately with <code>"Not spam, no preference matched"</code>. Genuine personal emails and urgent alerts from new senders were dropped before AI urgency or delivery channels were ever checked.
+  </div>
+  <p>
+    The fix preserves strict spam blocking while adding two small helpers inside <code>backend/services/emailProcessor.js</code>—<code>isAutomatedOrPromotional(email)</code> and <code>hasExplicitRoutingRuleMatch(...)</code>:
+  </p>
+  <ol>
+    <li><strong>Spam still wins first:</strong> Any flagged spam email is skipped immediately regardless of AI or connected channels.</li>
+    <li><strong>Bulk &amp; LOW fast-skip:</strong> Unmatched emails tagged <code>LOW</code> or coming from automated/bulk senders (<code>noreply</code>, <code>do-not-reply</code>, <code>billing</code>, <code>newsletter</code>, <code>digest</code>, <code>promotions</code>, <code>unsubscribe</code>, weekly/monthly roundups) are skipped right away without spending an AI call.</li>
+    <li><strong>Smart auto-alerts:</strong> Unmatched non-spam emails matching an enabled routing rule send with <code>"Routing rule matched"</code>; emails with <code>HIGH</code> AI urgency (or <code>HIGH</code> keyword priority when AI is off) send with <code>"High urgency (auto-alert)"</code>; and genuine personal emails (<code>MEDIUM</code>, non-bulk) send with <code>"Personal inbox (auto-alert)"</code> when Personal WhatsApp is connected or a Default routing role is enabled.</li>
+  </ol>
+
+  <!-- 9. UI/UX SCREENSHOTS & VISUALS -->
+  <h1 class="chapter page-break" style="margin-top: 0;">9. UI/UX Screenshots &amp; Visuals</h1>
+  <p>
+    Personal names, email addresses, and phone numbers in all captured screenshots are blurred/redacted for privacy. Note the Message ID distinction shown in the Notifications Log and Preview Drawer: alerts delivered via personal WhatsApp Web (<code>Baileys</code>) receive <code>3EB...</code> message IDs, whereas alerts sent through Twilio WhatsApp Sandbox receive Twilio message SIDs (<code>SM...</code> / <code>MM...</code>).
+  </p>
+
+  <div class="figure">
+    <img src="../report_screenshots/light_login.png" alt="Figure 1: Login and Animated Mail Banner (Light Mode)" />
+    <div class="figcaption"><strong>Figure 1:</strong> Login &amp; Animated Mail Banner in Light Mode (<code>SignedOutView.tsx</code> + <code>MailFlowAnimation.tsx</code>).</div>
+  </div>
+
+  <div class="figure">
+    <img src="../report_screenshots/shot2_dashboard.png" alt="Figure 2: Dashboard Overview" />
+    <div class="figcaption"><strong>Figure 2:</strong> Dashboard Overview showing KPI cards, Message Breakdown donut, and Recent Alerts (captured snapshot before adding the Auto-check 60s pill).</div>
+  </div>
+
+  <div class="figure page-break">
+    <img src="../report_screenshots/shot6_preview_drawer.png" alt="Figure 3: Notifications Log and Message Preview Drawer" />
+    <div class="figcaption"><strong>Figure 3:</strong> Notifications Log &amp; Alert Preview Drawer showing AI summary, matched rule, and WhatsApp message preview (Baileys IDs start with <code>3EB...</code>; Twilio SIDs start with <code>SM...</code> / <code>MM...</code>).</div>
+  </div>
+
+  <div class="figure">
+    <div class="placeholder">
+      <strong>[ Screenshot Placeholder — Figure 4 ]</strong>
+      Capture the updated <code>AnalyticsView</code> page showing KPI cards aligned with the<br/>
+      <em>Email Classification Breakdown</em> donut chart (Preferred, Pending, Held, Spam, Skipped, Failed)<br/>
+      and drop the redacted PNG here.
+    </div>
+    <div class="figcaption"><strong>Figure 4:</strong> Analytics — Email Classification Breakdown Donut Chart.</div>
+  </div>
+
+  <div class="figure">
+    <div class="figure-grid">
+      <img src="../report_screenshots/shot3_settings_gmail.png" alt="Settings Gmail OAuth" />
+      <img src="../report_screenshots/shot4_settings_prefs.png" alt="Settings Automation and Quiet Hours" />
+    </div>
+    <div class="placeholder" style="margin-top: 8pt; padding: 10pt;">
+      <strong>[ Additional Capture Slot — Personal WhatsApp &amp; Roles Card ]</strong>
+      Drop a redacted screenshot of the <em>Connect Personal WhatsApp</em> (<code>+91...</code> blurred) and <em>Roles &amp; WhatsApp Routing</em> cards here.
+    </div>
+    <div class="figcaption"><strong>Figure 5:</strong> Settings — Gmail OAuth Connection (<code>gmail.readonly</code>), Automation Toggles, Quiet Hours, Personal WhatsApp, and Roles &amp; Routing.</div>
+  </div>
+
+  <!-- 10. RESULTS & TESTING -->
+  <h1 class="chapter page-break" style="margin-top: 0; margin-bottom: 5pt;">10. Results &amp; Testing</h1>
+
+  <div class="kpi-row" style="margin: 4pt 0 6pt 0;">
+    <div class="kpi-card">
+      <div class="val">104 / 104</div>
+      <div class="lbl">Auto-Alert Milestone (44 suites)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="val">105 / 105</div>
+      <div class="lbl">Latest Repo Run (45 suites)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="val">0 Errors</div>
+      <div class="lbl"><code>tsc --noEmit</code> Lint</div>
+    </div>
+    <div class="kpi-card">
+      <div class="val">Clean</div>
+      <div class="lbl">Vite Build (2,296 modules)</div>
+    </div>
+  </div>
+
+  <h2 class="sub">10.1 Automated Backend &amp; Frontend Verification</h2>
+  <p>
+    Backend tests run with <code>MOCK_AI=true</code>, <code>MOCK_GMAIL=true</code>, <code>MOCK_MODE=true</code>, and <code>MOCK_TELEGRAM=true</code> against isolated test data. After fixing the personal email auto-alert logic and adding <code>backend/tests/emailAutoAlert.test.js</code>, all <strong>104 / 104 tests (44 suites)</strong> passed. Following the addition of <code>GET /api/status</code> (<code>backend/tests/status.test.js</code>), the latest full suite passed <strong>105 / 105 tests (45 suites, 0 failed, 37.78s)</strong>. On the frontend, <code>npm run lint</code> (<code>tsc --noEmit</code>) reported zero errors and <code>npm run build</code> bundled all 2,296 modules cleanly.
+  </p>
+
+  <h2 class="sub" style="margin: 6pt 0 3pt 0;">10.2 Sample Alert Output Comparison (Before vs. After Fix)</h2>
+  <table class="data" style="font-size: 8.8pt; margin: 2pt 0 5pt 0;">
+    <thead>
+      <tr>
+        <th style="width:36%;">Email Test Case</th>
+        <th style="width:28%;">Before Fix</th>
+        <th style="width:36%;">After Fix</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>manager@company.example</code> — <em>"Please call me back"</em> (AI urgency: <code>HIGH</code>)</td>
+        <td>Skipped (<code>Not spam, no preference matched</code>)</td>
+        <td><strong>Sent</strong> — <code>High urgency (auto-alert)</code></td>
+      </tr>
+      <tr>
+        <td><code>hr@acme.example</code> — <em>"Interview slot confirmation"</em> (keyword <code>HIGH</code>, AI off)</td>
+        <td>Skipped (<code>Not spam, no preference matched</code>)</td>
+        <td><strong>Sent</strong> — <code>High urgency (auto-alert)</code></td>
+      </tr>
+      <tr>
+        <td><code>friend@gmail.com</code> — <em>"Reaching home by 6 PM"</em> (Personal WA connected)</td>
+        <td>Skipped (<code>Not spam, no preference matched</code>)</td>
+        <td><strong>Sent</strong> via Personal WA — <code>Personal inbox (auto-alert)</code></td>
+      </tr>
+      <tr>
+        <td><code>newsletter@digest.example</code> — <em>"Weekly Tech Roundup"</em> (<code>unsubscribe</code>)</td>
+        <td>Skipped</td>
+        <td><strong>Skipped</strong> (bulk/LOW filter preserved)</td>
+      </tr>
+      <tr>
+        <td><code>scam@bad.example</code> — <em>"URGENT lottery cash prize winner!"</em></td>
+        <td>Skipped (Spam)</td>
+        <td><strong>Skipped (Spam)</strong> (guard preserved)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- 11. CONCLUSION -->
+  <h1 class="chapter" style="margin: 10pt 0 5pt 0;">11. Conclusion</h1>
+  <p>
+    Mail2WhatsApp successfully bridges Gmail and WhatsApp into a secure, reliable, and user-friendly alert platform. By combining read-only Google OAuth 2.0, <code>AES-256-GCM</code> encrypted token storage, spam and bulk-mail filtering, optional Gemini AI summarization, personal and high-urgency auto-alerts, role-based routing, quiet hours, and dual WhatsApp delivery (<code>Baileys</code> plus Twilio fallback), the project solves real-world inbox fatigue without sacrificing safety or privacy. Automated testing confirms the reliability of every core backend module (<code>105 / 105</code> tests passing in the latest run, 0 failures) alongside clean TypeScript compilation and Vite production builds.
+  </p>
+
+  <!-- 12. FUTURE SCOPE -->
+  <h1 class="chapter" style="margin: 8pt 0 4pt 0;">12. Future Scope</h1>
+  <ul style="font-size: 9.8pt; line-height: 1.28;">
+    <li><strong>Rocket.Chat Incoming Webhooks for Teams (50+ Employees):</strong> For larger organizations, routing role-based email alerts to dedicated Rocket.Chat channels (such as <code>#hr</code>, <code>#manager</code>, and <code>#finance</code>) via standard Incoming Webhooks eliminates personal WhatsApp QR session expiry, preserves strict internal data privacy, and scales cleanly across departments.</li>
+    <li><strong>Scheduled Morning Digest Emails &amp; Messages:</strong> Automate cron-driven morning summaries of held <code>MEDIUM</code> and <code>LOW</code> messages with customizable delivery windows and direct preview links.</li>
+    <li><strong>Cloud Deployment, Monitoring &amp; Backups:</strong> Containerize the backend, frontend, and MySQL database with HTTPS termination, uptime/error monitoring, automated daily database backups, and optional Meta WhatsApp Cloud API integration for business-grade throughput.</li>
+  </ul>
+
+</body>
+</html>
