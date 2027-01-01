@@ -9,6 +9,7 @@ export type NotificationStatus =
 
 export type AppView =
   | 'dashboard'
+  | 'details'
   | 'inbox'
   | 'important'
   | 'spam'

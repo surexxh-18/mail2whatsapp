@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   LayoutGrid,
+  FileBarChart2,
   Mail,
   Bell,
   BarChart2,
@@ -89,6 +90,7 @@ import { SettingsView } from './components/SettingsView';
 
 const NAV_ITEMS: Array<{ id: AppView; label: string; icon: typeof LayoutGrid }> = [
   { id: 'dashboard', label: 'Dashboard', icon: LayoutGrid },
+  { id: 'details', label: 'Detailed Results', icon: FileBarChart2 },
   { id: 'inbox', label: 'Emails', icon: Mail },
   { id: 'notifications', label: 'Notifications', icon: Bell },
   { id: 'analytics', label: 'Analytics', icon: BarChart2 },
@@ -1116,8 +1118,9 @@ export default function App() {
           )}
 
           <div key={activeView} className="m2w-page-enter min-w-0">
-          {activeView === 'dashboard' && (
+          {(activeView === 'dashboard' || activeView === 'details') && (
             <DashboardView
+              section={activeView === 'details' ? 'details' : 'overview'}
               user={user}
               summary={summary}
               analytics={analytics}

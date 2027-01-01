@@ -40,6 +40,7 @@ import { StatusPill } from './StatusPill';
 import { WhatsAppPreviewDrawer } from './WhatsAppPreviewDrawer';
 
 interface DashboardViewProps {
+  section?: 'overview' | 'details';
   user: UserProfile;
   summary: DashboardSummary | null;
   analytics?: AnalyticsSummary | null;
@@ -96,6 +97,7 @@ function getSenderInitials(sender: string): string {
 }
 
 export function DashboardView({
+  section = 'overview',
   user,
   summary,
   analytics = null,
@@ -118,6 +120,7 @@ export function DashboardView({
 }: DashboardViewProps) {
   const [feedFilter, setFeedFilter] = useState<'all' | 'important' | 'spam'>('all');
   const [selectedNotification, setSelectedNotification] = useState<NotificationRecord | null>(null);
+  const dashboardTab = section;
 
   const counts = summary?.summary || {
     total: 0,
@@ -151,7 +154,7 @@ export function DashboardView({
       id: 'whatsapp',
       label: 'Add your WhatsApp number',
       done: hasWhatsappNumber,
-      detail: hasWhatsappNumber ? user.whatsappNumber : 'Required for WhatsApp Cloud API delivery',
+      detail: hasWhatsappNumber ? 'WhatsApp configured' : 'Required for WhatsApp Cloud API delivery',
     },
     {
       id: 'gmail',
@@ -274,7 +277,9 @@ export function DashboardView({
       {/* Top Breadcrumb Status Strip */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-border-hairline dark:border-[#27272A]">
         <div className="flex flex-wrap items-center gap-2 text-xs text-ink-muted dark:text-[#A1A1AA]">
-          <span className="text-sm font-semibold text-ink dark:text-[#F4F4F5]">Overview</span>
+          <span className="text-sm font-semibold text-ink dark:text-[#F4F4F5]">
+            {dashboardTab === 'details' ? 'Detailed Results' : 'Overview'}
+          </span>
           <span>/</span>
           <span className="inline-flex items-center gap-1.5 tabular-nums">
             <span
@@ -307,9 +312,7 @@ export function DashboardView({
                   waWebStatus.status === 'connected' ? 'bg-[#059669] dark:bg-[#10B981]' : 'bg-[#94A3B8]'
                 }`}
               />
-              {waWebStatus.status === 'connected'
-                ? `Personal WhatsApp: ${waWebStatus.phone || 'Connected'}`
-                : 'Personal WhatsApp: Not Linked'}
+              {waWebStatus.status === 'connected' ? 'WhatsApp Connected' : 'WhatsApp Not Linked'}
             </button>
           )}
           {whatsappStatus && (
@@ -372,26 +375,30 @@ export function DashboardView({
             {gmailConnected ? 'Gmail Connected' : 'Gmail Not Connected'}
           </button>
 
-          <button
-            type="button"
-            onClick={() => onNavigate('settings')}
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium font-mono tabular-nums transition-colors ${
-              hasWhatsappNumber
-                ? 'bg-success-bg dark:bg-[#052E16] text-success-ink dark:text-[#6EE7B7]'
-                : 'bg-surface-muted dark:bg-[#27272A] text-ink-muted dark:text-[#D4D4D8]'
-            }`}
-          >
-            <span
-              className={`w-1.5 h-1.5 rounded-full ${
-                hasWhatsappNumber ? 'bg-[#059669] dark:bg-[#10B981]' : 'bg-[#94A3B8]'
+          {(!waWebStatus || waWebStatus.status !== 'connected') && (
+            <button
+              type="button"
+              onClick={() => onNavigate('settings')}
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium transition-colors ${
+                hasWhatsappNumber
+                  ? 'bg-success-bg dark:bg-[#052E16] text-success-ink dark:text-[#6EE7B7]'
+                  : 'bg-surface-muted dark:bg-[#27272A] text-ink-muted dark:text-[#D4D4D8]'
               }`}
-            />
-            {hasWhatsappNumber ? user.whatsappNumber : 'WhatsApp Not Set'}
-          </button>
+            >
+              <span
+                className={`w-1.5 h-1.5 rounded-full ${
+                  hasWhatsappNumber ? 'bg-[#059669] dark:bg-[#10B981]' : 'bg-[#94A3B8]'
+                }`}
+              />
+              {hasWhatsappNumber ? 'WhatsApp' : 'WhatsApp Not Set'}
+            </button>
+          )}
         </div>
       </div>
 
       {/* Greeting Action Card */}
+      {dashboardTab === 'overview' && (
+      <>
       <div className="bg-white dark:bg-[#121215] border border-border-hairline dark:border-[#27272A] rounded-xl p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 shadow-xs">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2.5">
@@ -722,7 +729,11 @@ export function DashboardView({
         </div>
       </div>
 
-      {/* Empty State OR Charts + Bottom Activity */}
+      </>
+      )}
+
+      {dashboardTab === 'details' && (
+        <>
       {isAllEmpty ? (
         <div className="bg-white dark:bg-[#121215] border border-border-hairline dark:border-[#27272A] rounded-xl p-8 sm:p-10 text-center shadow-xs">
           <div className="w-12 h-12 rounded-xl bg-brand-tint dark:bg-[#1E1B4B] text-ink dark:text-[#818CF8] flex items-center justify-center mx-auto mb-3.5">
@@ -1266,6 +1277,8 @@ export function DashboardView({
               </div>
             </div>
           </div>
+        </>
+      )}
         </>
       )}
 
