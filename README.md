@@ -42,4 +42,62 @@ Mail2WhatsApp/
 ├── frontend/         # React + TypeScript + Vite dashboard
 ├── database/         # MySQL schema.sql (tables & migrations)
 └── README.md
+🚀 How to Run Locally
+1️⃣ Prerequisites
+Node.js (v18+)
+
+MySQL 8 running locally
+
+Google Cloud Console OAuth 2.0 Client (gmail.readonly enabled)
+
+(Optional) Gemini API Key & Twilio Sandbox credentials
+
+2️⃣ Clone the Repository
+Bash
+git clone [https://github.com/surexxh-18/mail2whatsapp.git](https://github.com/surexxh-18/mail2whatsapp.git)
+cd mail2whatsapp
+3️⃣ Setup Database
+Create a MySQL database and run the schema file:
+
+SQL
+CREATE DATABASE mail2whatsapp;
+Import database/schema.sql into the mail2whatsapp database.
+
+4️⃣ Setup Backend
+Bash
+cd backend
+npm install
+Copy .env.example to .env and fill in your credentials (DB_*, JWT_SECRET, TOKEN_ENCRYPTION_KEY, GMAIL_*, GEMINI_API_KEY, etc.), then start the server:
+
+Bash
+npm start
+Backend runs on http://localhost:5000 (health check: /api/health).
+
+5️⃣ Setup Frontend
+Open a new terminal:
+
+Bash
+cd frontend
+npm install
+Set VITE_API_URL=http://localhost:5000/api in frontend/.env, then run:
+
+Bash
+npm run dev
+Frontend runs on http://localhost:5173.
+
+🧪 Running Tests
+Run the backend unit test suite (mocked Gmail, AI, WhatsApp & Telegram):
+
+Bash
+cd backend
+MOCK_AI=true MOCK_GMAIL=true MOCK_MODE=true MOCK_TELEGRAM=true npm test
+✅ 108 / 108 tests passed (46 suites, 0 failed)
+
+🔮 Future Enhancements
+💬 Rocket.Chat Incoming Webhooks for 50+ employee team channels (#hr, #manager, #finance) with full privacy and no QR expiry
+
+🌅 Scheduled Morning Digest for held LOW / MEDIUM priority emails
+
+☁️ Cloud Deployment with automated backups and monitoring
+
 
